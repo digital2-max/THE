@@ -34,6 +34,17 @@ export function About() {
                 </div>
               ))}
             </div>
+
+            <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/15 pt-5">
+              {a.facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+                    {f.label}
+                  </dt>
+                  <dd className="font-display text-base font-bold text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-6">
@@ -72,7 +83,7 @@ export function About() {
         </div>
 
         {/* Why choose us */}
-        <div id="why" className="mt-20 scroll-mt-28">
+        <div className="mt-20">
           <Reveal>
             <Kicker light>{a.whyKicker}</Kicker>
             <h3 className="font-display text-3xl font-bold text-ink sm:text-4xl">{a.whyTitle}</h3>

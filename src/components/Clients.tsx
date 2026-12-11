@@ -17,7 +17,10 @@ export function Clients() {
           <p className="mt-4 text-base leading-relaxed text-ink/75 sm:text-lg">{t.clients.lead}</p>
         </Reveal>
 
-        <Reveal delay={80} className="mt-10 overflow-hidden rounded-3xl border border-ink/10 shadow-xl">
+        <Reveal
+          delay={80}
+          className="mt-10 overflow-hidden rounded-3xl border border-ink/10 shadow-xl"
+        >
           <img
             src={assets.partners}
             alt={t.clients.stripAlt}
@@ -26,17 +29,18 @@ export function Clients() {
           />
         </Reveal>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {t.clients.sectors.map((s, i) => (
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {t.clients.partners.map((p, i) => (
             <Reveal
-              key={s.title}
-              delay={i * 60}
-              className="rounded-2xl border border-ink/12 bg-white/75 p-5"
+              key={p.name}
+              delay={(i % 5) * 60}
+              className="rounded-2xl border border-ink/12 bg-white/80 p-5 transition duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <h3 className="font-display text-lg font-bold text-ink">{s.title}</h3>
-              <p className="mt-1.5 text-sm text-ink/70" dir="ltr">
-                {s.names}
-              </p>
+              <h3 className="font-display text-base font-bold text-ink">{p.name}</h3>
+              <span className="mt-2 inline-block rounded-full bg-ink/8 px-2.5 py-0.5 text-[11px] font-semibold text-ink/70">
+                {p.sector}
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink/70">{p.text}</p>
             </Reveal>
           ))}
         </div>

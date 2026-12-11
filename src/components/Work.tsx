@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import { useLang } from '../i18n';
 import { CONTACT } from '../data/content';
 import { Accent, Kicker, Reveal, Title } from './ui';
@@ -25,7 +25,7 @@ export function Work({ onPlan }: { onPlan: (ids: string[]) => void }) {
   }, [open]);
 
   return (
-    <section id="work" className="bg-night-900 py-20 sm:py-28">
+    <section id="work" className="bg-night-950 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
@@ -93,7 +93,7 @@ export function Work({ onPlan }: { onPlan: (ids: string[]) => void }) {
         </div>
       </div>
 
-      {/* case lightbox */}
+      {/* case study */}
       {item && (
         <div
           role="dialog"
@@ -116,26 +116,50 @@ export function Work({ onPlan }: { onPlan: (ids: string[]) => void }) {
             <img
               src={item.image}
               alt={`${item.category} — ${item.client}`}
-              className="max-h-[52vh] w-full object-cover"
+              className="max-h-[40vh] w-full object-cover"
             />
             <div className="p-6 sm:p-9">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                {item.category} · {item.client}
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                <span>{item.category}</span>
+                <span className="text-white/30">·</span>
+                <span>{item.client}</span>
+                <span className="text-white/30">·</span>
+                <span className="text-white/50">{item.sector}</span>
               </p>
               <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
                 {item.title}
               </h3>
-              <p className="mt-4 leading-relaxed text-white/75">{item.desc}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {item.tags.map((tag) => (
+
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/45">
+                    {t.work.labels.challenge}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">{item.challenge}</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/45">
+                    {t.work.labels.approach}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">{item.approach}</p>
+                </div>
+              </div>
+
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-white/45">
+                {t.work.labels.deliverables}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {item.deliverables.map((d) => (
                   <span
-                    key={tag}
-                    className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/85"
+                    key={d}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-sm text-white/85"
                   >
-                    {tag}
+                    <Check className="h-3.5 w-3.5 text-gold" />
+                    {d}
                   </span>
                 ))}
               </div>
+
               <a
                 href="#contact"
                 onClick={() => {

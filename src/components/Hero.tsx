@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useLang } from '../i18n';
 import { clientNames } from '../data/content';
 import { Accent, icons } from './ui';
@@ -23,7 +23,7 @@ function Orbit() {
             fill="rgba(255,255,255,.6)"
             fontSize="6.4"
             fontWeight="600"
-            style={{ letterSpacing: orbitSpacing(t.hero.orbitText) }}
+            style={{ letterSpacing: '2.2px' }}
           >
             <textPath href="#orbitPath" startOffset="0%">
               {t.hero.orbitText.repeat(2)}
@@ -65,11 +65,6 @@ function Orbit() {
   );
 }
 
-/** Letter-spacing helper: Arabic must never be letter-spaced. */
-function orbitSpacing(text: string) {
-  return /[\u0600-\u06FF]/.test(text) ? '0px' : '2.2px';
-}
-
 export function Hero() {
   const { t } = useLang();
 
@@ -80,6 +75,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.028)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.028)_1px,transparent_1px)] bg-[size:64px_64px]"
         aria-hidden="true"
       />
+      <div className="noise pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-night-950/30 via-transparent to-night-950"
         aria-hidden="true"
@@ -127,6 +123,18 @@ export function Hero() {
                 {t.hero.cta2}
               </a>
             </div>
+
+            <ul
+              className="rise mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70"
+              style={{ animationDelay: '640ms' }}
+            >
+              {t.hero.trust.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-gold" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="rise lg:col-span-5" style={{ animationDelay: '420ms' }}>
@@ -137,7 +145,7 @@ export function Hero() {
         {/* stats */}
         <dl
           className="rise mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:mt-16 sm:grid-cols-4"
-          style={{ animationDelay: '650ms' }}
+          style={{ animationDelay: '700ms' }}
         >
           {t.hero.stats.map((s) => (
             <div key={s.label} className="bg-night-900/90 px-5 py-6 backdrop-blur sm:px-7 sm:py-8">

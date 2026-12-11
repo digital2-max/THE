@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Quote } from 'lucide-react';
 import { useLang } from '../i18n';
 import { Accent, Kicker, Reveal, Title } from './ui';
 
@@ -38,6 +38,46 @@ export function Team() {
               </span>
               <h3 className="mt-3 font-display text-xl font-bold text-white">{m.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-white/65">{m.bio}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Client testimonials. Stays hidden until real, approved quotes are added
+ * to `voices.items` in src/data/content.ts.
+ */
+export function Voices() {
+  const { t } = useLang();
+  const v = t.voices;
+  if (v.items.length === 0) return null;
+
+  return (
+    <section className="bg-night-900 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-3xl">
+          <Kicker>{v.kicker}</Kicker>
+          <Title>
+            {v.title1} <Accent>{v.titleAccent}</Accent>
+          </Title>
+        </Reveal>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {v.items.map((it, i) => (
+            <Reveal
+              key={`${it.name}-${i}`}
+              delay={i * 90}
+              className="rounded-3xl border border-white/10 bg-white/5 p-7"
+            >
+              <Quote className="h-7 w-7 text-gold/60" />
+              <blockquote className="mt-4 font-serif text-xl leading-relaxed italic text-white/90">
+                “{it.quote}”
+              </blockquote>
+              <p className="mt-5 font-display font-bold text-white">{it.name}</p>
+              <p className="text-sm text-white/55">{it.role}</p>
             </Reveal>
           ))}
         </div>
